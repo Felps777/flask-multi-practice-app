@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flask Notes Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header>
+      <h1>Flask Notes</h1>
+      <p>Vue frontend for the Flask REST notes API.</p>
+    </header>
+
+    <section class="form-section">
+      <h2>Create a note</h2>
+
+      <div v-if="message" :class="['message', messageType]">{{ message }}</div>
+
+      <form @submit.prevent="createNote">
+        <label>
+          Title
+          <input v-model="title" type="text" required maxlength="100" />
+        </label>
+        <label>
+          Content
+          <textarea v-model="content" rows="4" required maxlength="1000"></textarea>
+        </label>
+        <button type="submit">Create note</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Notes</h2>
+        <button type="button" @click="fetchNotes">Refresh</button>
+      </div>
+
+      <div class="notes-list">
+        <article v-if="notes.length === 0" class="note-card empty-card">
+          No notes yet.
+        </article>
+        <article v-for="note in notes" :key="note.id" class="note-card">
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.content }}</p>
+          <small>{{ note.id }}</small>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

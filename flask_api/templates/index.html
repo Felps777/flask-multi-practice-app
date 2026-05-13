@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Flask Notes</h1>
+    <p>A simple note-taking demo using Flask templates and REST API endpoints.</p>
+  </section>
+
+  <section class="form-card">
+    <h2>Create a note</h2>
+    <form action="{{ url_for('ui.create_note') }}" method="post">
+      <label>
+        Title
+        <input type="text" name="title" required maxlength="120" />
+      </label>
+      <label>
+        Content
+        <textarea name="content" rows="4" required maxlength="1000"></textarea>
+      </label>
+      <button type="submit">Create note</button>
+    </form>
+  </section>
+
+  <section class="notes-card">
+    <div class="notes-header">
+      <h2>Notes</h2>
+      <span>{{ notes|length }} total</span>
+    </div>
+    {% if notes %}
+      <div class="notes-list">
+        {% for note in notes %}
+          <article class="note-item">
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content }}</p>
+            <small>{{ note.id }}</small>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">No notes yet. Create one to get started.</p>
+    {% endif %}
+  </section>
+{% endblock %}

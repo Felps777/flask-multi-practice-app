@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Flask/Python specific
+instance/
+*.sqlite3
+*.db
+
+# Pytest
+.pytest_cache/
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Local environment variables
+.env
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Ignore package metadata
+pip-log.txt
+pip-delete-this-directory.txt
